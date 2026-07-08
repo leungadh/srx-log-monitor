@@ -1,0 +1,10 @@
+Jul  8 10:00:01 srx1 mgd[1234]: UI_COMMIT: User 'andy' requested 'commit'
+Jul  8 10:00:02 srx1 RT_SCREEN: RT_SCREEN_ICMP: ICMP flood! source: 10.1.1.5:0, destination: 192.168.1.10:0, zone name: untrust, interface name: ge-0/0/0.0, action: alarm-without-drop
+Jul  8 10:00:03 srx1 RT_SCREEN: RT_SCREEN_ICMP: ICMP flood! source: 10.1.1.5:0, destination: 192.168.1.10:0, zone name: untrust, interface name: ge-0/0/0.0, action: alarm-without-drop
+Jul  8 10:00:04 srx1 RT_SCREEN: RT_SCREEN_ICMP: ICMP flood! source: 10.1.1.5:0, destination: 192.168.1.10:0, zone name: untrust, interface name: ge-0/0/0.0, action: alarm-without-drop
+Jul  8 10:00:05 srx1 RT_SCREEN: RT_SCREEN_ICMP: ICMP flood! source: 10.1.1.5:0, destination: 192.168.1.10:0, zone name: untrust, interface name: ge-0/0/0.0, action: alarm-without-drop
+Jul  8 10:00:06 srx1 RT_SCREEN: RT_SCREEN_ICMP: ICMP flood! source: 10.1.1.5:0, destination: 192.168.1.10:0, zone name: untrust, interface name: ge-0/0/0.0, action: alarm-without-drop
+Jul  8 10:00:07 srx1 RT_SCREEN: RT_SCREEN_ICMP: ICMP flood! source: 10.1.1.5:0, destination: 192.168.1.10:0, zone name: untrust, interface name: ge-0/0/0.0, action: alarm-without-drop
+Jul  8 10:01:01 srx1 RT_SCREEN: RT_SCREEN_TCP: SYN flood! source: 172.16.9.9:4321, destination: 192.168.1.20:80, zone name: untrust, interface name: ge-0/0/0.0, action: drop
+Jul  8 10:01:02 srx1 RT_SCREEN: RT_SCREEN_TCP: SYN flood! source: 172.16.9.9:4321, destination: 192.168.1.20:80, zone name: untrust, interface name: ge-0/0/0.0, action: drop
+Jul  8 10:01:03 srx1 RT_SCREEN: RT_SCREEN_TCP: SYN flood! source: 172.16.9.9:4321, destination: 192.168.1.20:80, zone name: untrust, interface name: ge-0/0/0.0, action: drop

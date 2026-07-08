@@ -1,0 +1,37 @@
+# ============================================================
+# Junos config for srx_monitor.py demo  (paste in configure mode)
+# Copy script first:  file copy srx_monitor.py mgd:/var/db/scripts/event/
+# Script must be owned by root:  file chown root /var/db/scripts/event/srx_monitor.py
+# ============================================================
+
+# --- 1. Enable on-box Python 3 for scripts (allows unsigned local scripts)
+set system scripts language python3
+
+# --- 2. Register the event script
+set event-options event-script file srx_monitor.py python-script-user root
+
+# --- 3. Keep the daemon alive: fire a timer event every 5 min;
+#        the script exits immediately if an instance is already running.
+set event-options generate-event SRX-MON-KEEPALIVE time-interval 300
+set event-options policy START-SRX-MONITOR events SRX-MON-KEEPALIVE
+set event-options policy START-SRX-MONITOR then event-script srx_monitor.py
+
+# --- 4. Make sure screen events reach /var/log/messages
+set system syslog file messages any notice
+set system syslog file messages match-strings RT_SCREEN
+
+# --- 5. Screen (ids-option) profile so the SRX generates RT_SCREEN events.
+#        alarm-without-drop = log only (safe for demo); remove for real drops.
+set security screen ids-option DEMO-SCREEN alarm-without-drop
+set security screen ids-option DEMO-SCREEN icmp flood threshold 100
+set security screen ids-option DEMO-SCREEN tcp syn-flood attack-threshold 100
+set security screen ids-option DEMO-SCREEN tcp port-scan threshold 5000
+set security screen ids-option DEMO-SCREEN ip spoofing
+set security zones security-zone untrust screen DEMO-SCREEN
+
+# --- 6. (Optional) chain the custom alert event to further actions,
+#        e.g. an SNMP trap, using the event the script raises via logger -e:
+# set event-options policy SRX-MON-REACT events SRX_MONITOR_ALERT
+# set event-options policy SRX-MON-REACT then raise-trap
+
+# commit
